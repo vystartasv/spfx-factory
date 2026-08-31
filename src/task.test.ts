@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { renderTask } from './task'; import { validateSpec } from './spec';
+test('renders requirements and boundaries', () => { const task = renderTask(validateSpec({name:'x',componentName:'X',description:'d',template:'webpart-react',spfxVersion:'1.2.3',libraryName:'x',mode:'read-only',requirements:['Keyboard access'],dataSources:[]})); assert.match(task, /Keyboard access/); assert.match(task, /Do not add create/); assert.match(task, /do not commit or push/); });

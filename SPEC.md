@@ -20,7 +20,7 @@
 - Deterministic task generation from validated requirements.
 - Optional Codex invocation only when `--execute` is present; command must be explicit and bounded.
 - Post-generation verification and `factory-report.json`.
-- Read-only policy checks: reject likely mutation methods, `webApiPermissionRequests`, secrets, and unsafe external URLs when spec mode is read-only.
+- Read-only policy checks: reject likely mutation calls, executable HTTP POST/PATCH/DELETE method syntax, `webApiPermissionRequests`, secrets, and unsafe URL schemes (`javascript:`, `data:`, and `vbscript:`) when spec mode is read-only.
 - Tests for schema validation, argument construction, task rendering, policy scans, report status, and command failure handling.
 - README with exact usage, limitations, threat model, and examples.
 
@@ -42,7 +42,7 @@
   "componentName": "Document Review",
   "description": "Read-only document review dashboard",
   "template": "webpart-react",
-  "spfxVersion": "1.23.2",
+  "spfxVersion": "latest",
   "libraryName": "document-review",
   "mode": "read-only",
   "requirements": [
@@ -56,7 +56,7 @@
 }
 ```
 
-Rules: required non-empty strings; `name` and `libraryName` lower kebab-case; template currently only `webpart-react`; SPFx version semver-like `major.minor.patch`; mode currently `read-only`; 1–12 requirements; 0–8 data sources; reject unknown top-level fields; reject control characters and path traversal.
+Rules: required non-empty strings; `name` and `libraryName` lower kebab-case; template currently only `webpart-react`; SPFx version is `latest` or exact `major.minor.patch`; mode currently `read-only`; 1–12 requirements; 0–8 data sources; reject unknown top-level fields; reject control characters and path traversal. `latest` resolves through the official `version/latest` branch. Exact versions resolve through `version/<VERSION>` and require that official branch to exist; unavailable exact versions fail honestly and are never mapped to `latest`.
 
 ## Output contract
 
@@ -109,7 +109,7 @@ Exit criteria:
 
 ### T4: Static policy verifier
 
-Scan only source/config files under output project, excluding dependencies/build outputs. Detect secrets, `webApiPermissionRequests`, common SharePoint mutation calls (`items.add/update/delete`, `items.getById(...).update`, `files.add`, REST POST/PATCH/DELETE), and external URL literals when read-only policy forbids them. Report findings with file and line.
+Scan only source/config files under output project, excluding dependencies/build outputs. Detect secrets, `webApiPermissionRequests`, common SharePoint mutation calls (`items.add/update/delete`, `items.getById(...).update`, `files.add`), executable HTTP POST/PATCH/DELETE method syntax, and unsafe URL schemes (`javascript:`, `data:`, `vbscript:`) when read-only policy forbids them. Ordinary HTTPS documentation/schema/workbench URLs are allowed. Report findings with file and line.
 
 Exit criteria:
 - `src/policy.ts` and tests exist.

@@ -1,0 +1,11 @@
+{
+  "name": "document-review",
+  "componentName": "Document Review",
+  "description": "Read-only document review dashboard",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "document-review",
+  "mode": "read-only",
+  "requirements": ["Show documents due for review", "Filter by owner", "Use keyboard-accessible controls"],
+  "dataSources": [{ "kind": "sharepoint-rest", "description": "Configured document library" }]
+}
