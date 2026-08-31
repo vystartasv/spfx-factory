@@ -1,0 +1,24 @@
+{
+  "name": "leave-request",
+  "componentName": "Leave Request",
+  "description": "Writable leave request form with deterministic local verification.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "leave-request",
+  "mode": "writable",
+  "requirements": [
+    "Create/add a leave request through a typed form",
+    "Read/list submitted leave requests",
+    "Update/edit a leave request before approval",
+    "Delete/remove a leave request after accessible confirmation",
+    "Validate required dates and reject an invalid date range",
+    "Show successful submission and validation error states",
+    "Use a deterministic local write helper for tests; do not claim tenant write validation"
+  ],
+  "dataSources": [
+    { "kind": "local-mock", "description": "Deterministic leave records and an explicit simulated submit boundary; no credentials or tenant calls" }
+  ],
+  "ui": { "layout": "Form plus submitted request list", "controls": ["Start date", "End date", "Submit"], "states": ["Ready", "Submitted", "Validation error"] },
+  "dataShape": "LeaveRequest { id, startDate, endDate, status }[]",
+  "acceptanceCriteria": ["A valid request is added locally", "An invalid date range is rejected with an accessible error", "No permissions or secrets are required"]
+}

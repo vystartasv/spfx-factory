@@ -1,0 +1,19 @@
+{
+  "name": "site-announcements",
+  "componentName": "Site Announcements",
+  "description": "Read-only announcement feed with priority, audience, and publication date.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "site-announcements",
+  "mode": "read-only",
+  "requirements": [
+    "Show announcements ordered by publication date",
+    "Filter by priority and audience",
+    "Support dismissible visual detail without mutating source data",
+    "Show loading, empty, and error states"
+  ],
+  "dataSources": [{ "kind": "local-mock", "description": "Deterministic announcement records for a safe generated starter" }],
+  "ui": { "layout": "Filter bar plus responsive announcement list", "controls": ["Priority filter", "Audience filter", "Refresh"], "states": ["Loading", "Empty", "Error"] },
+  "dataShape": "Announcement { id, title, summary, priority, audience, publishedAt, link }[]",
+  "acceptanceCriteria": ["Newest announcements appear first", "External links use safe HTTPS validation and accessible names", "Dismissal is local UI state only; no SharePoint mutation or permission request"]
+}

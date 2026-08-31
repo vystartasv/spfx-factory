@@ -1,0 +1,14 @@
+{
+  "name": "project-links",
+  "componentName": "Project Links",
+  "description": "Read-only directory of useful project links grouped by team.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "project-links",
+  "mode": "read-only",
+  "requirements": ["Show project links grouped by team", "Filter by team and keyword", "Allow safe HTTPS links only", "Show loading, empty, and error states"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic project link records; no tenant calls"}],
+  "ui": {"layout":"Search toolbar plus grouped link cards", "controls":["Keyword search","Team select","Clear filters"],"states":["Loading","Empty","Error"]},
+  "dataShape":"ProjectLink { id, title, team, summary, url }[]",
+  "acceptanceCriteria":["Only absolute HTTPS URLs are rendered","Links have descriptive accessible names","No write operations or permission requests"]
+}

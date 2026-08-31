@@ -1,0 +1,14 @@
+{
+  "name": "employee-spotlight",
+  "componentName": "Employee Spotlight",
+  "description": "Read-only rotating spotlight for employee achievements.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "employee-spotlight",
+  "mode": "read-only",
+  "requirements": ["Show one highlighted employee at a time", "Allow next and previous navigation", "Filter by department", "Show loading, empty, and error states"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic employee spotlight records; no tenant calls"}],
+  "ui": {"layout":"Spotlight card with navigation controls", "controls":["Department filter","Previous","Next"],"states":["Loading","Empty","Error"]},
+  "dataShape":"Spotlight { id, name, department, achievement, imageAlt }[]",
+  "acceptanceCriteria":["Navigation is keyboard accessible and has labels","Image alt text is meaningful","No write operations or permission requests"]
+}

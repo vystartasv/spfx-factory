@@ -1,11 +1,14 @@
 {
   "name": "document-review",
   "componentName": "Document Review",
-  "description": "Read-only document review dashboard",
+  "description": "Read-only queue of documents awaiting review.",
   "template": "webpart-react",
   "spfxVersion": "latest",
   "libraryName": "document-review",
   "mode": "read-only",
-  "requirements": ["Show documents due for review", "Filter by owner", "Use keyboard-accessible controls"],
-  "dataSources": [{ "kind": "sharepoint-rest", "description": "Configured document library" }]
+  "requirements": ["Show documents ordered by review due date", "Filter by owner and review status", "Highlight overdue documents without color alone", "Show loading, empty, and error states"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic document records; no tenant calls"}],
+  "ui": {"layout":"Filter bar plus responsive review cards", "controls":["Owner filter","Status filter","Sort selector"],"states":["Loading","Empty","Error"]},
+  "dataShape":"Document { id, title, owner, status, reviewDueDate, link }[]",
+  "acceptanceCriteria":["Overdue state has text and accessible semantics","Sorting does not mutate source data","No write operations or permission requests"]
 }

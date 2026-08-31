@@ -1,0 +1,19 @@
+{
+  "name": "team-directory",
+  "componentName": "Team Directory",
+  "description": "Accessible read-only directory of people, roles, and contact details.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "team-directory",
+  "mode": "read-only",
+  "requirements": [
+    "Show people grouped by department",
+    "Filter by name and department",
+    "Show loading, empty, and error states",
+    "Keep email and profile links keyboard accessible"
+  ],
+  "dataSources": [{ "kind": "local-mock", "description": "Deterministic people records for the generated starter" }],
+  "ui": { "layout": "Search toolbar plus responsive grouped cards", "controls": ["Search input", "Department select", "Clear filters"], "states": ["Loading", "Empty", "Error"] },
+  "dataShape": "Person { id, displayName, role, department, email, profileUrl }[]",
+  "acceptanceCriteria": ["Filtering is case-insensitive and has a clear empty result", "All controls have labels and visible keyboard focus", "No write operations or permission requests"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "room-availability",
+  "componentName": "Room Availability",
+  "description": "Read-only view of meeting-room availability for the selected day.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "room-availability",
+  "mode": "read-only",
+  "requirements": [
+    "Show rooms and their current availability",
+    "Allow selecting a date without creating or changing bookings",
+    "Display room capacity and equipment",
+    "Show loading, empty, permission, and error states"
+  ],
+  "dataSources": [{ "kind": "local-mock", "description": "Deterministic room and reservation fixtures; no tenant calls in the starter" }],
+  "ui": { "layout": "Date toolbar with responsive room status list", "controls": ["Date picker", "Room filter", "Refresh"], "states": ["Loading", "Empty", "Permission denied", "Error"] },
+  "dataShape": "Room { id, name, capacity, equipment, availability }[]",
+  "acceptanceCriteria": ["Date selection changes displayed fixture data only", "The UI never creates, updates, cancels, or deletes bookings", "Status is communicated without color alone and controls are keyboard accessible"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "request-tracker",
+  "componentName": "Request Tracker",
+  "description": "Writable request tracker with explicit local verification and a documented SharePoint boundary.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "request-tracker",
+  "mode": "writable",
+  "requirements": [
+    "Create/add a request with validated title and owner",
+    "Read/list requests ordered by newest first",
+    "Update/edit request status with optimistic concurrency or recoverable conflict handling",
+    "Delete/remove a request only after accessible confirmation",
+    "Show loading, empty, validation, error, and success states without silent failure"
+  ],
+  "dataSources": [{ "kind": "local-mock", "description": "Deterministic CRUD adapter for local tests; tenant writes and permissions are not validated" }],
+  "ui": { "layout": "Accessible request form plus editable table", "controls": ["Title", "Owner", "Status", "Save", "Edit", "Delete"], "states": ["Loading", "Empty", "Validation error", "Conflict", "Error", "Success"] },
+  "dataShape": "Request { id, title, owner, status, version, createdAt }[]",
+  "acceptanceCriteria": ["Create, update, and delete tests cover success and recoverable failures", "Delete requires confirmation", "All controls and errors are keyboard accessible", "No credentials, permissions, tenant login, or fabricated tenant evidence"]
+}

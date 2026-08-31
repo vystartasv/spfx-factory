@@ -1,0 +1,14 @@
+{
+  "name": "leave-calendar",
+  "componentName": "Leave Calendar",
+  "description": "Read-only calendar of team leave and availability.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "leave-calendar",
+  "mode": "read-only",
+  "requirements": ["Show leave entries by date", "Filter by person and leave type", "Show loading, empty, and error states", "Keep controls keyboard accessible"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic leave records; no tenant calls"}],
+  "ui": {"layout":"Filter toolbar plus calendar list", "controls":["Month selector","Person filter","Leave type filter"],"states":["Loading","Empty","Error"]},
+  "dataShape":"Leave { id, person, type, startDate, endDate, status }[]",
+  "acceptanceCriteria":["Date ranges are displayed clearly","Filtering is case-insensitive","No write operations or permission requests"]
+}

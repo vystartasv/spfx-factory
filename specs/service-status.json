@@ -1,0 +1,14 @@
+{
+  "name": "service-status",
+  "componentName": "Service Status",
+  "description": "Read-only operational status board for internal services.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "service-status",
+  "mode": "read-only",
+  "requirements": ["Show current service status and last update", "Filter by status and service group", "Show degraded services with text and icon", "Show loading, empty, and error states"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic service status records; no tenant calls"}],
+  "ui": {"layout":"Status summary plus responsive service cards", "controls":["Status filter","Group filter","Refresh"],"states":["Loading","Empty","Error"]},
+  "dataShape":"Service { id, name, group, status, updatedAt, summary }[]",
+  "acceptanceCriteria":["Status is not conveyed by color alone","Updated times use valid time markup","No write operations or permission requests"]
+}

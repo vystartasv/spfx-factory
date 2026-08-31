@@ -1,0 +1,14 @@
+{
+  "name": "reading-list",
+  "componentName": "Reading List",
+  "description": "Read-only collection of recommended internal reading.",
+  "template": "webpart-react",
+  "spfxVersion": "latest",
+  "libraryName": "reading-list",
+  "mode": "read-only",
+  "requirements": ["Show reading items grouped by topic", "Filter by topic and reading length", "Open only validated HTTPS links", "Show loading, empty, and error states"],
+  "dataSources": [{"kind":"local-mock","description":"Deterministic reading records; no tenant calls"}],
+  "ui": {"layout":"Filter toolbar plus reading cards", "controls":["Topic filter","Length filter","Clear filters"],"states":["Loading","Empty","Error"]},
+  "dataShape":"Reading { id, title, topic, minutes, summary, url }[]",
+  "acceptanceCriteria":["Only absolute HTTPS links are rendered","Reading length is accessible text","No write operations or permission requests"]
+}
