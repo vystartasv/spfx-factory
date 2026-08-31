@@ -4,6 +4,7 @@ import { FactorySpec } from './spec';
 import { Runner, realRunner, scaffold, codexArgs, validateOutputPath } from './scaffold';
 import { renderTask } from './task';
 import { Finding, scanPolicy } from './policy';
+import { AssuranceResult, buildEvidence, Evidence, resolveAssuranceBin, runAssurance } from './evidence';
 
 const OUTPUT_LIMIT = 4000;
 const WARNING_LIMIT = 20;
@@ -11,8 +12,8 @@ export const VERIFICATION_HEAP_MB = 8192;
 const bounded = (value: string | undefined) => (value ?? '').slice(0, OUTPUT_LIMIT);
 
 export interface VerificationCommand { command: string[]; status: number | null; stdout: string; stderr: string; warnings: string[] }
-export interface FactoryReport { status: 'scaffolded'|'executed'|'verified'|'failed'; spec: FactorySpec; scaffold: { status: 'failed'|'ok'; error?: string }; codex: { invoked: boolean; status: 'not-requested'|'ok'|'failed'; error?: string }; policy: { mode: FactorySpec['mode']; passed: boolean; findings: Finding[]; error?: string }; verification: { status: 'not-requested'|'not-run'|'passed'|'failed'; runtime?: { nodeOptions: string }; commands?: VerificationCommand[]; skipped?: string[]; error?: string }; generatedAt: string; limitations: string[] }
-export interface GenerateOptions { execute?: boolean; verify?: boolean; runner?: Runner; codexRunner?: Runner; verificationRunner?: Runner }
+export interface FactoryReport { status: 'scaffolded'|'executed'|'verified'|'failed'; spec: FactorySpec; scaffold: { status: 'failed'|'ok'; error?: string }; codex: { invoked: boolean; status: 'not-requested'|'ok'|'failed'; error?: string }; policy: { mode: FactorySpec['mode']; passed: boolean; findings: Finding[]; error?: string }; verification: { status: 'not-requested'|'not-run'|'passed'|'failed'; runtime?: { nodeOptions: string }; commands?: VerificationCommand[]; skipped?: string[]; error?: string }; generatedAt: string; limitations: string[]; evidence?: Evidence }
+export interface GenerateOptions { execute?: boolean; verify?: boolean; assurance?: boolean; runner?: Runner; codexRunner?: Runner; verificationRunner?: Runner; assuranceRunner?: Runner }
 
 function verificationEnv(): NodeJS.ProcessEnv {
   const options = (process.env.NODE_OPTIONS ?? '').split(/\s+/).filter(Boolean).filter(option => !option.startsWith('--max-old-space-size='));
@@ -93,6 +94,13 @@ export function generate(spec: FactorySpec, requestedOutput: string, options: Ge
     if (stage === 'policy') report.policy.error = message;
     if (stage === 'verification') { report.verification.status = 'failed'; report.verification.error = message; }
   }
+  let assurance: AssuranceResult;
+  if (options.assurance === false) assurance = { status: 'not-tested', evidence: 'disabled by --no-assurance' };
+  else if (options.assuranceRunner) {
+    const bin = resolveAssuranceBin();
+    assurance = bin ? runAssurance(output, options.assuranceRunner) : { status: 'not-tested', evidence: 'spfx-assurance not found on PATH; set SPFX_ASSURANCE_BIN to enable independent checks' };
+  } else assurance = runAssurance(output);
+  report.evidence = buildEvidence(report, assurance);
   writeFileSync(join(output, 'factory-report.json'), JSON.stringify(report, null, 2) + '\n');
   return report;
 }

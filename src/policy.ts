@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'; import { join, relative } from 'node:path'; import { Mode } from './spec';
 export interface Finding { file: string; line: number; rule: string; evidence: string }
-const excluded = new Set(['node_modules','lib','dist','release','temp','sharepoint','solution','jest-output','debug']);
+const excluded = new Set(['node_modules','lib','dist','release','temp','sharepoint','solution','jest-output','debug','factory-evidence']);
 const tokenSecret = /\btoken\b\s*[:=]\s*["']?[A-Za-z0-9_+\/=.-]{8,}/i;
 const secret = /(api[_-]?key|client[_-]?secret|password|access[_-]?token|private[_-]?key)\s*[:=]\s*["'`]?[A-Za-z0-9_+\/=.\-]{8,}/i;
 const mutation = /(?:\bitems\.(?:add|update|delete)\s*\(|\bitems\.getById\([^)]*\)\.(?:update|delete)\s*\(|\bfiles\.add\s*\(|["']?method["']?\s*:\s*["'`](?:POST|PATCH|DELETE)["'`])/i;

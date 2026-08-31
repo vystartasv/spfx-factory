@@ -162,3 +162,13 @@ Exit criteria:
 
 |id|date|cause|fix|
 |B1|2026-08-31|CRUD negative-path test used an unsupported Jest rejection assertion and left unused bindings/warnings.|V1,V2; render the compatibility and zero-warning mandate, with task-renderer regression coverage.|
+
+### T7: Evidence-gated independent inspection
+
+Add an additive evidence ledger with six honest checks, preserving the existing `report.status` enum and semantics. Optionally invoke external `spfx-assurance` through argv with `--no-run`, using an OS temp JSON path and copying only valid reports to `factory-evidence/assurance.json`. Resolve `SPFX_ASSURANCE_BIN` first, then `PATH`; never install, fetch, import, or fabricate assurance results. Add `--no-assurance`, opt-in `--fail-on warning`, and read-only `inspect --output <dir> [--json]`. Missing, timed out, malformed, incompatible, or blocked external checks remain explicit evidence outcomes; tenant validation is permanently `not-tested`.
+
+### Invariants
+
+- V4: `report.status` remains `scaffolded|executed|verified|failed`; evidence is parallel and never claims tenant validation, deployment, permissions, or App Catalog approval.
+- V5: Assurance is offline, argv-only, optional, bounded, and copied byte-identically only after validating `tool.name` and status; absent or invalid assurance is `not-tested`.
+- V6: Evidence aggregation ranks `blocked > warning > verified`, ignores `not-tested`, and `inspect` only reads the existing report.

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'; import { resolve, normalize } from 'node:path'; import { FactorySpec } from './spec';
-export type Runner = (command: string, args: string[], options: { cwd?: string; input?: string; env?: NodeJS.ProcessEnv }) => { status: number | null; stdout?: string; stderr?: string };
+export type Runner = (command: string, args: string[], options: { cwd?: string; input?: string; env?: NodeJS.ProcessEnv; timeout?: number; maxBuffer?: number }) => { status: number | null; stdout?: string; stderr?: string; error?: NodeJS.ErrnoException };
 export const realRunner: Runner = (command, args, options) => spawnSync(command, args, { ...options, encoding: 'utf8' });
 export function codexArgs(): string[] { return ['exec','-m','gpt-5.6-luna','--skip-git-repo-check','--dangerously-bypass-approvals-and-sandbox','--ignore-user-config','--ignore-rules','--ephemeral']; }
 export function validateOutputPath(path: string): string { if (!path || /[\u0000-\u001f\u007f]/.test(path) || /(?:^|[\\/])\.\.(?:[\\/]|$)/.test(path)) throw new Error('output path must be safe and must not contain path traversal'); return resolve(normalize(path)); }
